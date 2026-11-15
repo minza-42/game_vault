@@ -15,6 +15,21 @@ export async function getGames(): Promise<Game[]> {
   return response.json();
 }
 
+// GET - Fetch one game by ID
+export async function getGame(id: string): Promise<Game> {
+  const response = await fetch(`${BASE_URL}/games/${id}`);
+
+  if (!response.ok) {
+    if (response.status === 404) {
+      throw new Error("Game not found");
+    }
+
+    throw new Error(`Could not fetch game (${response.status})`);
+  }
+
+  return response.json();
+}
+
 // POST - Create a new game
 export interface NewGame {
   title: string;

@@ -61,7 +61,7 @@ Mitt handle är:
 
 Följande HTTP-metoder används:
 
-- **GET** – Hämta spel.
+- **GET** – Hämta hela spelsamlingen (`/games`) eller ett enskilt spel via dess ID (`/games/:id`).
 - **POST** – Lägga till nya spel.
 - **PATCH** – Uppdatera befintliga spel.
 - **DELETE** – Ta bort spel.
@@ -73,6 +73,7 @@ API-dokumentation: [Questlog API](https://questlog-api.vercel.app/docs)
 För att hålla koden organiserad och separera återanvändbar logik och API-anrop från komponenterna använder GameVault egna React Hooks.
 
 - `useGames` – Hämtar och hanterar spelsamlingen, inklusive laddnings- och felhantering.
+- `useGame` – Hämtar ett enskilt spel via dess ID från Questlog API, inklusive laddnings- och felhantering.
 - `useSaveGame` – Hanterar skapandet av nya spel via Questlog API.
 - `useUpdateGame` – Hanterar uppdatering av spelinformation.
 - `useDeleteGame` – Hanterar borttagning av enskilda spel.

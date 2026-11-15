@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link, useNavigate } from "react-router-dom";
-import useGames from "../hooks/useGames";
+import useGame from "../hooks/useGame";
 import useUpdateGame from "../hooks/useUpdateGame";
 import useDeleteGame from "../hooks/useDeleteGame";
 import type { GameStatus } from "../types/Game";
@@ -9,7 +9,7 @@ function GameDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const { games, loading, error } = useGames();
+  const { game: selectedGame, loading, error } = useGame(id);
 
   const { saveChanges, loading: saving, error: saveError } = useUpdateGame();
 
@@ -34,8 +34,6 @@ function GameDetails() {
   if (error) {
     return <main className="page">Error: {error}</main>;
   }
-
-  const selectedGame = games.find((item) => item.id === id);
 
   if (!selectedGame) {
     return (
