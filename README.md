@@ -2,7 +2,7 @@
 
 **Ditt personliga spelbibliotek.**
 
-GameVault är en webbapplikation byggd med React och TypeScript där du kan organisera och hålla koll på din egen spelsamling.
+GameVault är en webbapplikation byggd med React och TypeScript där användaren kan organisera och hålla koll på sin egen spelsamling.
 
 Jag har alltid älskat att spela spel, och gaming är ett av mina största fritidsintressen. Jag ville därför skapa ett projekt som kombinerar mitt personliga intresse för spel med det jag lär mig inom frontendutveckling.
 
@@ -92,29 +92,32 @@ Genom att använda egna hooks kan jag återanvända logik och hålla komponenter
 
 Under utvecklingen av GameVault har jag arbetat med automatiserad testning för att kontrollera att applikationens funktioner fungerar som förväntat.
 
-Målet har varit att testa både enskilda funktioner, samspelet mellan komponenter och hela användarflöden i webbläsaren.
+Jag har använt olika typer av tester för att kontrollera enskilda funktioner, hur olika delar av applikationen fungerar tillsammans och hur hela användarflöden fungerar i webbläsaren.
 
-### Testverktyg
+## Testverktyg
 
-- **Vitest** – Kör unit- och integrationstester.
-- **React Testing Library** – Testar React-komponenter ur användarens perspektiv.
-- **Playwright** – Automatiserar end-to-end-tester i en riktig webbläsare.
-- **ESLint** – Kontrollerar kodkvalitet och identifierar potentiella problem.
-- **Mocking** – Används för att simulera API-svar och kontrollera olika scenarier utan att vara beroende av ett riktigt API.
+- **Vitest** – Används för enhets- och integrationstester.
+- **React Testing Library** – Hjälper mig att testa React-komponenter utifrån hur användaren använder dem.
+- **Playwright** – Används för att testa hela användarflöden i en webbläsare.
+- **ESLint** – Kontrollerar kodkvalitet och hjälper till att hitta potentiella problem.
+- **Mocking** – Används för att simulera funktioner och API-svar så att testerna inte behöver vara beroende av ett riktigt API.
 
-### Testöversikt
+## Testöversikt
 
-| Testtyp           | Testfil                        | Antal tester |
-| ----------------- | ------------------------------ | -----------: |
-| Unit tests        | `gameService.test.ts`          |            7 |
-| Integration tests | `Games.integration.test.tsx`   |            3 |
-| Integration tests | `AddGame.integration.test.tsx` |            2 |
-| E2E tests         | `games.spec.ts`                |            6 |
-| **Totalt**        |                                |       **18** |
+Projektet innehåller totalt 18 automatiserade tester.
 
-### Unit tests
+| Testfil                        | Typ         | Vad testas                                                                                      | Vad mockas                                  |
+| ------------------------------ | ----------- | ----------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| `gameService.test.ts`          | Enhet       | Hämtning av spel, hämtning av enskilt spel, skapande av spel och felhantering                   | `fetch` med mockade API-svar                |
+| `Games.integration.test.tsx`   | Integration | Att spel visas, laddningsmeddelande visas och fel hanteras                                      | Tjänstefunktioner och `useDeleteAllGames`   |
+| `AddGame.integration.test.tsx` | Integration | Att användaren kan fylla i formuläret, spara ett spel och få ett felmeddelande vid misslyckande | `useSaveGame`                               |
+| `games.spec.ts`                | E2E         | Startsida, spelsida, skapa spel, serverfel, tom lista och fördröjt svar                         | Nätverksanrop med Playwright `page.route()` |
 
-Unit-testerna kontrollerar funktionerna i `gameService`, bland annat:
+## Enhetstester (Unit tests)
+
+Enhetstesterna kontrollerar funktionerna i `gameService` var för sig.
+
+Följande scenarier testas:
 
 - Hämta alla spel.
 - Hämta ett enskilt spel.
@@ -123,26 +126,40 @@ Unit-testerna kontrollerar funktionerna i `gameService`, bland annat:
 - Skapa nya spel.
 - Hantera misslyckade API-anrop.
 
-### Integration tests
+Jag använder en mockad `fetch`-funktion för att själv kunna bestämma vilka svar funktionerna får. På så sätt kan jag testa både lyckade anrop och olika fel utan att behöva kontakta det riktiga API:et.
+
+**Resultat: 7 godkända enhetstester.**
+
+## Integrationstester
 
 Integrationstesterna kontrollerar hur olika delar av applikationen fungerar tillsammans.
 
-Tester för Games-sidan:
+Jag använder React Testing Library för att testa komponenterna utifrån hur användaren upplever dem.
+
+### Games-sidan
+
+Följande scenarier testas:
 
 - Spel visas när API-anropet lyckas.
 - Laddningsmeddelande visas medan spelen hämtas.
 - Felmeddelande visas när API-anropet misslyckas.
 
-Tester för AddGame-sidan:
+### AddGame-sidan
+
+Följande scenarier testas:
 
 - Användaren kan fylla i formuläret och spara ett nytt spel.
 - Ett felmeddelande visas om det inte går att spara spelet.
 
-### End-to-end tests (E2E)
+Tjänstefunktioner och hooks mockas för att kunna testa komponenterna utan att vara beroende av riktiga API-anrop.
 
-Playwright används för att testa användarflöden i Chromium.
+**Resultat: 5 godkända integrationstester.**
 
-Följande scenarier testas:
+## End-to-end-tester (E2E)
+
+Playwright används för att testa hela användarflöden i Chromium.
+
+Följande sex scenarier testas:
 
 1. Startsidan visas korrekt.
 2. Spelsidan visas korrekt.
@@ -151,28 +168,26 @@ Följande scenarier testas:
 5. Ett tomt bibliotek visas när API:et inte returnerar några spel.
 6. Laddningsmeddelandet visas medan ett fördröjt API-anrop pågår.
 
-API-anropen mockas med Playwrights `page.route()` för att kunna testa olika svar på ett kontrollerat sätt.
+### Mockning av nätverksanrop
 
-Det fördröjda API-anropet styrs med en kontrollerad Promise istället för fasta väntetider. Detta gör testet mer stabilt och minskar risken för att testresultatet påverkas av datorns hastighet.
+Jag använder Playwrights `page.route()` för att fånga upp nätverksanrop och bestämma vilka svar applikationen ska få.
 
-E2E-testerna har körts tre gånger i följd utan några misslyckade tester.
+Det gör att jag kan testa olika situationer utan att vara beroende av det riktiga API:et.
 
-### Mocking
+Jag har valt att mocka följande scenarier:
 
-Mocking används för att simulera funktioner och API-anrop.
+- **Lyckat svar (Success):** Jag mockar ett lyckat API-svar för att kontrollera att applikationen kan ta emot och visa spel korrekt. Det gör testet oberoende av om det finns testdata på den riktiga servern.
+- **Serverfel (500):** Jag mockar ett serverfel för att kontrollera att applikationen visar ett felmeddelande. Det är bättre än att försöka skapa ett riktigt serverfel, eftersom det annars kan vara svårt att upprepa testet.
+- **Tomt svar:** Jag mockar en tom lista för att kontrollera att applikationen visar rätt meddelande när användaren inte har några spel. På så sätt kan jag alltid testa detta scenario, oavsett innehållet på den riktiga servern.
+- **Fördröjt svar:** Jag mockar ett fördröjt API-svar för att kontrollera att laddningsmeddelandet visas medan applikationen väntar. Då behöver jag inte vara beroende av nätverkets hastighet.
 
-I Vitest används mocking för att testa exempelvis lyckade och misslyckade API-anrop utan att behöva göra riktiga nätverksanrop.
+Det fördröjda svaret styrs med en kontrollerad Promise istället för fasta väntetider. Jag använder inte `waitForTimeout` eller fasta sleep-anrop. Detta gör testet mer stabilt och minskar risken för att testresultatet påverkas av datorns hastighet.
 
-I Playwright används nätverksmockning för att simulera:
+E2E-testerna har tidigare körts tre gånger i följd utan misslyckade tester.
 
-- Lyckade svar.
-- HTTP 500-fel.
-- Tomma API-svar.
-- Fördröjda API-svar.
+**Resultat: 6 godkända E2E-tester.**
 
-Det gör det möjligt att testa både normala situationer och situationer där användaren kan stöta på problem.
-
-### Köra testerna
+## Köra testerna
 
 Installera först projektets beroenden:
 
@@ -186,7 +201,7 @@ Installera Playwright Chromium om det behövs:
 npx playwright install chromium
 ```
 
-Kör unit- och integrationstester:
+Kör enhets- och integrationstester:
 
 ```bash
 npm run test
@@ -216,44 +231,45 @@ Kontrollera att projektet kan byggas:
 npm run build
 ```
 
-### Testresultat
+## Testresultat
 
-Senaste verifierade testresultat:
+Senaste verifierade testkörningen:
 
-- Vitest: 13 tester godkända.
-- Playwright: 6 tester godkända.
-- ESLint: inga fel.
-- Production build: godkänd.
+| Testverktyg                             |        Resultat |
+| --------------------------------------- | --------------: |
+| Vitest – enhets- och integrationstester |     12 godkända |
+| Playwright – E2E-tester                 |      6 godkända |
+| **Totalt**                              | **18 godkända** |
+
+Samtliga tester passerade i den senaste körningen med `npm run test:all`.
 
 ![Testresultat från Vitest och Playwright](gamevault_test_result.png)
 
-Totalt 19 godkända tester vid den senaste körningen. En av dessa var ett tillfälligt exempeltest som inte ingår i projektets 18 riktiga tester.
+## Buggar som upptäcktes och åtgärdades
 
-### Buggar som upptäcktes och åtgärdades
-
-Under testningen upptäcktes ett problem med sidans titel genom ett Playwright-test.
+Under testningen upptäckte jag ett problem med sidans titel genom ett Playwright-test.
 
 Testet förväntade sig att startsidans titel skulle innehålla `GameVault`, men den faktiska titeln var `game_vault`. Därför misslyckades testet.
 
-#### 1. Rött test – buggen upptäcks
+### 1. Rött test – buggen upptäcks
 
-Testresultatet visar att ett av sex E2E-tester misslyckades eftersom sidtiteln var felaktig.
+Testresultatet visade att ett av sex E2E-tester misslyckades eftersom sidtiteln var felaktig.
 
 ![Playwright hittar felaktig sidtitel](gamevault_test_result_2-2.png)
 
-#### 2. Fix – buggen åtgärdas
+### 2. Fix – buggen åtgärdas
 
 Jag hittade orsaken i `index.html` och ändrade sidtiteln från `game_vault` till `GameVault`.
 
-#### 3. Grönt test – lösningen verifieras
+### 3. Grönt test – lösningen verifieras
 
 Efter ändringen körde jag Playwright-testerna igen. Alla sex tester passerade.
 
 ![Playwright godkänner korrekt sidtitel](gamevault_test_result_3.png)
 
-Detta visar hur automatiserade tester kan upptäcka problem, hjälpa till att identifiera orsaken och verifiera att en lösning fungerar.
+Detta visar hur automatiserade tester kan upptäcka problem, hjälpa till att identifiera orsaken och kontrollera att en lösning fungerar.
 
-### AI i testprocessen
+## AI i testprocessen
 
 AI användes som stöd under utvecklingen av testmiljön och för att diskutera teststrategier, felsökning och förbättringar.
 
@@ -261,9 +277,9 @@ Jag använde AI för att få hjälp med teststruktur, mocking och att förstå f
 
 Förslagen granskades och testades i projektet innan de användes.
 
-### Reflektion kring testning och AI
+## Reflektion kring testning, mockning och AI
 
-Genom arbetet med testning har jag fått en bättre förståelse för hur olika testnivåer kompletterar varandra. Unit-tester gör det möjligt att kontrollera enskilda funktioner, medan integrationstester visar hur komponenter och funktioner fungerar tillsammans. E2E-tester ger möjlighet att kontrollera hela användarflöden i en webbläsare. Jag har också lärt mig hur mocking kan användas för att testa olika API-scenarier utan att vara beroende av externa tjänster. Det har varit särskilt användbart för att testa felhantering och fördröjda svar. AI har varit ett användbart stöd när jag har behövt förstå felmeddelanden och hitta lösningar, men jag har också lärt mig vikten av att själv granska och testa den kod som föreslås. Sammantaget har arbetet gjort mig mer medveten om hur viktigt kvalitetssäkring är vid frontendutveckling.
+Genom arbetet med testning har jag fått en bättre förståelse för hur olika testnivåer kompletterar varandra. Enhetstester gör det möjligt att kontrollera enskilda funktioner, medan integrationstester visar hur komponenter och funktioner fungerar tillsammans. E2E-tester ger möjlighet att kontrollera hela användarflöden i en webbläsare. Jag har lärt mig att mockning är användbart när jag vill testa specifika API-svar, till exempel serverfel eller långsamma svar, utan att vara beroende av en extern tjänst. Däremot är mockning inte alltid rätt val, eftersom det också är viktigt att kontrollera att applikationen fungerar tillsammans med det riktiga API:et. AI har varit ett användbart stöd när jag har behövt förstå felmeddelanden, diskutera teststrategier och hitta lösningar. Jag har dock själv granskat förslagen, testat koden och sett till att jag förstår hur lösningarna fungerar. Sammantaget har arbetet gjort mig mer medveten om hur viktigt testning och kvalitetssäkring är vid frontendutveckling.
 
 ---
 
