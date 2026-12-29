@@ -231,15 +231,27 @@ Totalt 19 godkända tester vid den senaste körningen. En av dessa var ett tillf
 
 ### Buggar som upptäcktes och åtgärdades
 
-Under testningen upptäcktes ett problem med sidans titel.
+Under testningen upptäcktes ett problem med sidans titel genom ett Playwright-test.
 
-Playwright förväntade sig att startsidans titel skulle innehålla `GameVault`, men testet hittade istället `game_vault`.
+Testet förväntade sig att startsidans titel skulle innehålla `GameVault`, men den faktiska titeln var `game_vault`. Därför misslyckades testet.
 
-Problemet låg i `index.html`, där sidtiteln inte matchade applikationens namn.
+#### 1. Rött test – buggen upptäcks
 
-Jag ändrade titeln till `GameVault` och körde testet igen. Efter ändringen passerade testet.
+Testresultatet visar att ett av sex E2E-tester misslyckades eftersom sidtiteln var felaktig.
 
-Detta visade hur automatiserade tester kan upptäcka problem som annars är lätta att missa vid manuell kontroll.
+![Playwright hittar felaktig sidtitel](gamevault_test_result_2-2.png)
+
+#### 2. Fix – buggen åtgärdas
+
+Jag hittade orsaken i `index.html` och ändrade sidtiteln från `game_vault` till `GameVault`.
+
+#### 3. Grönt test – lösningen verifieras
+
+Efter ändringen körde jag Playwright-testerna igen. Alla sex tester passerade.
+
+![Playwright godkänner korrekt sidtitel](gamevault_test_result_3.png)
+
+Detta visar hur automatiserade tester kan upptäcka problem, hjälpa till att identifiera orsaken och verifiera att en lösning fungerar.
 
 ### AI i testprocessen
 
@@ -344,5 +356,3 @@ GameVault är publicerad med Vercel.
 **GitHub:** [game_vault repo](https://github.com/minza-42/game_vault)
 
 ---
-
-**Målsättning: VG**
