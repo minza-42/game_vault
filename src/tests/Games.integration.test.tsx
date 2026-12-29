@@ -2,6 +2,7 @@ import { describe, it, expect, vi, afterEach } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Games from "../pages/Games";
+import type { Game } from "../types/Game";
 
 vi.mock("../services/gameService", () => ({
   getGames: vi.fn(),
@@ -17,7 +18,7 @@ vi.mock("../hooks/useDeleteAllGames", () => ({
 
 import { getGames } from "../services/gameService";
 
-const mockGames = [
+const mockGames: Game[] = [
   {
     id: "1",
     title: "Hollow Knight",
@@ -26,6 +27,8 @@ const mockGames = [
     rating: 5,
     coverUrl: "https://example.com/game.jpg",
     notes: "",
+    createdAt: "2026-12-29T10:00:00.000Z",
+    updatedAt: "2026-12-29T10:00:00.000Z",
   },
   {
     id: "2",
@@ -35,6 +38,8 @@ const mockGames = [
     rating: 4,
     coverUrl: "https://example.com/game.jpg",
     notes: "",
+    createdAt: "2026-12-29T10:00:00.000Z",
+    updatedAt: "2026-12-29T10:00:00.000Z",
   },
 ];
 
